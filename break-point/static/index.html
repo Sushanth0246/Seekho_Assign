@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Break Point | find where your thinking broke</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>Break <span>Point</span></h1>
+  <p>I won't solve it for you. We'll find the one line where it went wrong.</p>
+  <button id="restart" class="quiet" hidden>New question</button>
+</header>
+
+<main>
+  <div id="error" role="alert" hidden></div>
+  <div id="busy" role="status" hidden>Reading carefully…</div>
+
+  <section id="upload">
+    <div class="card">
+      <h2>1. Photograph your work</h2>
+      <p class="hint">One photo with the question and your attempt, or two separate photos.</p>
+      <input id="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
+      <div id="previews"></div>
+      <div class="row">
+        <button id="read" disabled>Read my handwriting</button>
+        <button id="manual" class="quiet">Type it instead</button>
+      </div>
+      <p id="nokey" class="hint" hidden>No AI key is set on the server, so photos cannot be read.</p>
+    </div>
+  </section>
+
+  <section id="confirm" class="card" hidden>
+    <h2>2. Did I read it correctly?</h2>
+    <p class="hint">Fix only <em>my</em> reading mistakes. Leave your maths exactly as you wrote it.</p>
+    <label>Question<textarea id="question" rows="2"></textarea></label>
+    <label>Your working, one step per line<textarea id="lines" rows="7" spellcheck="false"></textarea></label>
+    <label>Hints in <select id="language"></select></label>
+    <button id="start">Yes, this is what I wrote</button>
+  </section>
+
+  <section id="tutor" hidden>
+    <div class="page">
+      <p id="q"></p>
+      <ol id="work"></ol>
+      <ul id="accepted" aria-label="Your repaired lines"></ul>
+      <p id="mode" class="hint"></p>
+    </div>
+    <div class="coach card">
+      <div id="chat" aria-live="polite"></div>
+      <div id="options"></div>
+      <div id="note" hidden><h3>Note for your teacher</h3><pre id="notetext"></pre><button id="copy" class="quiet">Copy note</button></div>
+      <form id="answer">
+        <div id="keys"></div>
+        <div class="row">
+          <input id="text" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <button id="send">Check</button>
+        </div>
+        <button type="button" id="stuck" class="quiet">I'm stuck</button>
+      </form>
+    </div>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
